@@ -43,3 +43,7 @@
     .done { border-left:5px solid var(--gold); }
     .spinner { padding:30px; text-align:center; color:var(--mut); }
   .btn.small { min-height:40px; }
+
+
+  /* Sėkmės ekranas: tarpas tarp mygtukų */
+  .card.done ~ .btn.block { margin-top: 10px; }

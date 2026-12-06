@@ -27,7 +27,9 @@ function render(){
   if (!info.ok) { document.getElementById('title').textContent='Registracija neaktyvi'; app.innerHTML='<div class="card">Šio objekto apžiūrų registracija šiuo metu neaktyvi. Susisiekite su brokeriu.</div>'; return; }
   document.getElementById('title').textContent = info.title; document.title = info.title + ' — apžiūros registracija';
   if (state.done) {
-    app.innerHTML = '<div class="card done"><h3>Užklausa gauta</h3><p>'+esc(state.done)+'</p><p class="muted">Brokeris susisieks ir patvirtins laiką. Kainos ir kitos informacijos klauskite brokerio.</p></div>'+
+    var brokerHref = (typeof brokerUrl === 'function') ? brokerUrl(new URLSearchParams(location.search).get('return')) : 'https://nt.bures.lt/';
+    app.innerHTML = '<div class="card done"><h3>✓ Rezervacija užregistruota</h3><p>'+esc(state.done)+'</p><p class="muted">Brokeris susisieks ir patvirtins laiką. Kainos ir kitos informacijos klauskite brokerio.</p></div>'+
+      '<a class="btn gold block" id="broker" href="'+esc(brokerHref)+'" rel="noopener">Susipažinkite su savo NT brokeriu</a>'+
       '<button class="btn ghost block" id="back" type="button">Grįžti</button>';
     document.getElementById('back').onclick = function(){ state.done = null; state.sel = ''; load(); };
     return;
